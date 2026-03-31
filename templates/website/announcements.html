@@ -1,0 +1,36 @@
+{% extends "website/base.html" %}
+
+{% block title %}Announcements | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Announcements</p>
+      <h1>Keep the public informed with clear, timely updates.</h1>
+      <p>Publish notices, deadlines, and event reminders from the Django admin panel.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stacked-list">
+      {% for item in announcements %}
+        <article class="announcement-card">
+          <div class="announcement-meta">
+            <span class="pill">{{ item.tag }}</span>
+            <time datetime="{{ item.published_on|date:'Y-m-d' }}">{{ item.published_on|date:"F j, Y" }}</time>
+          </div>
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.body }}</p>
+        </article>
+      {% empty %}
+        <article class="announcement-card">
+          <div class="announcement-meta">
+            <span class="pill">General Notice</span>
+          </div>
+          <h2>No announcements yet</h2>
+          <p>Add announcements in Django admin and they will appear on this page automatically.</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

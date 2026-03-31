@@ -1,0 +1,28 @@
+{% extends "website/base.html" %}
+
+{% block title %}Gallery | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Gallery</p>
+      <h1>Turn student activity into a living visual story.</h1>
+      <p>Upload real photos from association programs and they will appear in this gallery.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container gallery-grid">
+      {% for item in gallery_items %}
+        <article class="gallery-card gallery-photo-card">
+          <img src="{{ item.image.url }}" alt="{{ item.title }}">
+          <span>{{ item.title }}</span>
+        </article>
+      {% empty %}
+        <article class="gallery-card accent-one"><span>Upload Photos in Admin</span></article>
+        <article class="gallery-card accent-two"><span>Cultural Celebration</span></article>
+        <article class="gallery-card accent-three"><span>Leadership Workshop</span></article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

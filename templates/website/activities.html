@@ -1,0 +1,40 @@
+{% extends "website/base.html" %}
+
+{% block title %}Activities | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Activities</p>
+      <h1>Programs, gatherings, and student-led moments worth showing off.</h1>
+      <p>Every new activity you add in Django admin will appear here automatically.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container event-grid">
+      {% for activity in activities %}
+        <article class="event-card {% if forloop.first %}large{% endif %}">
+          <span class="event-date">{{ activity.event_date|date:"M d" }}</span>
+          <div>
+            <h2>{{ activity.title }}</h2>
+            <p>{{ activity.summary }}</p>
+            {% if activity.location %}
+              <p class="detail-meta">{{ activity.location }}</p>
+            {% endif %}
+            <a class="text-link" href="{% url 'website:activity_detail' activity.slug %}">Read more</a>
+          </div>
+        </article>
+      {% empty %}
+        <article class="event-card large">
+          <span class="event-date">Add</span>
+          <div>
+            <h2>No activities yet</h2>
+            <p>Create your first activity in Django admin and it will appear here immediately.</p>
+            <a class="text-link" href="/admin/">Open admin</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

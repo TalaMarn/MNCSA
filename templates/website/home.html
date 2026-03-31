@@ -1,0 +1,100 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Student Voice. Shared Culture. Strong Community.</p>
+        <h1>Building a vibrant space for students to connect, lead, and grow.</h1>
+        <p class="hero-text">
+          {{ site_name }} brings students together through campus activities, cultural expression,
+          leadership, and a welcoming public presence that reflects the energy of your association.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="{% url 'website:activities' %}">Explore Activities</a>
+          <a class="button button-secondary" href="{% url 'website:about' %}">Meet the Team</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="stat-card">
+          <span>Now Powered By Django</span>
+          <strong>Update members, activities, and announcements from the admin panel</strong>
+        </div>
+        <div class="mini-grid">
+          <article class="mini-card">
+            <h2>{{ featured_activities|length }}</h2>
+            <p>featured activities on the homepage</p>
+          </article>
+          <article class="mini-card">
+            <h2>{{ latest_announcements|length }}</h2>
+            <p>latest announcements ready to publish</p>
+          </article>
+        </div>
+        <article class="spotlight-card">
+          <p class="eyebrow">Quick Start</p>
+          <h2>Open Django Admin</h2>
+          <p>Add real members, create new activities, and keep the public site fresh without editing code.</p>
+          <a href="/admin/">Go to admin</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Featured Activities</p>
+        <h2>Show students what the association is actively doing</h2>
+      </div>
+      <div class="content-grid">
+        {% for activity in featured_activities %}
+          <article class="news-card">
+            <span class="pill">Featured</span>
+            <h3>{{ activity.title }}</h3>
+            <p>{{ activity.summary }}</p>
+            <a class="text-link" href="{% url 'website:activity_detail' activity.slug %}">View details</a>
+          </article>
+        {% empty %}
+          {% for item in "123" %}
+            <article class="news-card">
+              <span class="pill">Featured</span>
+              <h3>Sample Activity</h3>
+              <p>Add featured activities in Django admin to replace these placeholders on the homepage.</p>
+            </article>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">Latest Announcements</p>
+          <h2>Keep the public informed with a clear stream of updates</h2>
+        </div>
+        <a class="text-link" href="{% url 'website:announcements' %}">View all announcements</a>
+      </div>
+      <div class="content-grid">
+        {% for item in latest_announcements %}
+          <article class="news-card">
+            <span class="pill">{{ item.tag }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body|truncatewords:22 }}</p>
+          </article>
+        {% empty %}
+          {% for item in "123" %}
+            <article class="news-card">
+              <span class="pill">Announcement</span>
+              <h3>Sample Announcement</h3>
+              <p>Add announcements from the admin panel to populate this section automatically.</p>
+            </article>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

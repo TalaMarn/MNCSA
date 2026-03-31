@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    <meta
+      name="description"
+      content="Official website for the {{ site_name }}."
+    />
+    <link rel="icon" type="image/png" href="{% static 'photos/Original Logo.PNG' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container nav-wrap">
+          <a class="brand" href="{% url 'website:home' %}">
+            <span class="brand-mark">
+              <img src="{% static 'photos/Original Logo.PNG' %}" alt="{{ site_name }} logo" />
+            </span>
+            <span class="brand-text">
+              <strong>Mon National College Students Association</strong>
+            </span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+          <nav class="site-nav">
+            <a class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'website:home' %}">Home</a>
+            <a class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'website:about' %}">About</a>
+            <a class="{% if request.resolver_match.url_name == 'activities' or request.resolver_match.url_name == 'activity_detail' %}active{% endif %}" href="{% url 'website:activities' %}">Activities</a>
+            <a class="{% if request.resolver_match.url_name == 'announcements' %}active{% endif %}" href="{% url 'website:announcements' %}">Announcements</a>
+            <a class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}" href="{% url 'website:gallery' %}">Gallery</a>
+            <a class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'website:contact' %}">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>{% block content %}{% endblock %}</main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div>
+            <h3>{{ site_name }}</h3>
+            <p>
+              A modern student association website built with Django so your team can update members,
+              activities, and public information through the admin dashboard.
+            </p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="{% url 'website:about' %}">About</a>
+            <a href="{% url 'website:activities' %}">Activities</a>
+            <a href="{% url 'website:announcements' %}">Announcements</a>
+          </div>
+          <div>
+            <h4>Connect</h4>
+            <a href="{% url 'website:contact' %}">Contact</a>
+            <a href="{% url 'website:gallery' %}">Gallery</a>
+            <a href="/admin/">Admin</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>

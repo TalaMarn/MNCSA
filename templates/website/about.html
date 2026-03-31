@@ -1,0 +1,72 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">About MNC Students Association</p>
+      <h1>Creating an inclusive platform for Mon students to lead and belong.</h1>
+      <p>The association supports student connection, cultural identity, leadership development, and active campus participation.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <article class="info-card">
+        <h2>Our Mission</h2>
+        <p>To build a strong student network that celebrates Mon identity, encourages collaboration, and creates meaningful opportunities for learning, leadership, and service.</p>
+      </article>
+      <article class="info-card">
+        <h2>Our Vision</h2>
+        <p>A confident and connected student community where every member feels represented, inspired, and empowered to contribute.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Committee Members</p>
+        <h2>Update this leadership section directly from Django admin</h2>
+      </div>
+      <div class="team-grid">
+        {% for member in members %}
+          <article class="team-card">
+            {% if member.photo %}
+              <img class="member-photo" src="{{ member.photo.url }}" alt="{{ member.name }}">
+            {% else %}
+              <div class="avatar">{{ member.name|slice:":1" }}</div>
+            {% endif %}
+            <h3>{{ member.name }}</h3>
+            <p class="member-role">{{ member.role }}</p>
+            {% if member.bio %}
+              <p>{{ member.bio }}</p>
+            {% else %}
+              <p>Add a short bio for this member from the admin panel.</p>
+            {% endif %}
+          </article>
+        {% empty %}
+          <article class="team-card">
+            <div class="avatar">P</div>
+            <h3>President Name</h3>
+            <p class="member-role">Association President</p>
+            <p>Add your first member in Django admin to replace these placeholders.</p>
+          </article>
+          <article class="team-card">
+            <div class="avatar">V</div>
+            <h3>Vice President Name</h3>
+            <p class="member-role">Vice President</p>
+            <p>You can upload photos, set roles, and control the display order.</p>
+          </article>
+          <article class="team-card">
+            <div class="avatar">S</div>
+            <h3>Secretary Name</h3>
+            <p class="member-role">General Secretary</p>
+            <p>Only active members will appear on this public page.</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

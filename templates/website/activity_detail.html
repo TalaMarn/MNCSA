@@ -1,0 +1,26 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ activity.title }} | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Activity Detail</p>
+      <h1>{{ activity.title }}</h1>
+      <p>{{ activity.event_date|date:"F j, Y" }}{% if activity.location %} · {{ activity.location }}{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <article class="info-card">
+        <h2>Summary</h2>
+        <p>{{ activity.summary }}</p>
+      </article>
+      <article class="info-card">
+        <h2>Details</h2>
+        <p>{% if activity.details %}{{ activity.details|linebreaksbr }}{% else %}Add full activity details from the Django admin panel.{% endif %}</p>
+      </article>
+    </div>
+  </section>
+{% endblock %}
